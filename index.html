@@ -8,10 +8,55 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <!--           <feComponentTransfer>
+            <feFuncA type="linear" slope="-1" intercept="1"/>
+          </feComponentTransfer> -->
     <svg viewBox="0 0 10 20">
       <defs>
         <filter
-          id="filter"
+          id="distant-lights"
+          x="0"
+          y="0"
+          width="1"
+          height="1"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="objectBoundingBox"
+        >
+          <feDiffuseLighting
+            surfaceScale="5"
+            diffuseConstant="0.75"
+            lighting-color="#BBF900"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+          >
+            <feDistantLight azimuth="3" elevation="100" />
+          </feDiffuseLighting>
+        </filter>
+        <filter
+          id="lights"
+          x="0"
+          y="0"
+          width="1"
+          height="1"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="objectBoundingBox"
+        >
+          <feDiffuseLighting
+            surfaceScale="5"
+            diffuseConstant="0.75"
+            lighting-color="#BBF900"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+          >
+            <fePointLight x="0.25" y="0.25" z="8" />
+          </feDiffuseLighting>
+        </filter>
+        <filter
+          id="show-area"
           color-interpolation-filters="linearRGB"
           filterUnits="objectBoundingBox"
           primitiveUnits="userSpaceOnUse"
@@ -20,12 +65,39 @@
           width="1"
           height="1"
         >
-          <feFlood flood-color="#FFCC99" flood-opacity="1" result="flood" />
+          <feFlood flood-color="lightpink" flood-opacity="1" result="flood" />
           <feBlend
             mode="normal"
             in="SourceGraphic"
             in2="flood"
             result="blend"
+          />
+          <!-- <feComposite in1="flood" in2="SourceGraphic" /> -->
+          <feComponentTransfer>
+            <feFuncA type="table" tableValues="1" />
+          </feComponentTransfer>
+        </filter>
+        <filter
+          id="waves"
+          color-interpolation-filters="linearRGB"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="1 5"
+            numOctaves="2"
+            seed="2"
+            stitchTiles="noStitch"
+            result="turbulence"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="turbulence"
+            scale="0.2"
+            xChannelSelector="G"
+            yChannelSelector="A"
+            result="displacementMap"
           />
         </filter>
       </defs>
@@ -40,9 +112,10 @@
           stroke="blue"
         ></rect>
         <circle cx="8" cy="3" r="1" stroke-width="0.25" stroke="red"></circle>
+        <text x="8" y="5">Philip</text>
       </g>
-      <use href="#copy-me" y="6" fill="pink" filter="url(#filter)"></use>
-      <use href="#copy-me" y="12" fill="pink" filter="blur(0.05px)"></use>
+      <use href="#copy-me" y="6" filter="url(#lights)"></use>
+      <use href="#copy-me" y="12" filter="url(#distant-lights)"></use>
     </svg>
   </body>
 </html>
