@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>filter-lighting</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <defs>
+      <filter
+        id="filter"
+        color-interpolation-filters="linearRGB"
+        filterUnits="objectBoundingBox"
+        primitiveUnits="userSpaceOnUse"
+      >
+        <feFlood
+          flood-color="#FFCC99"
+          flood-opacity="1"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          result="flood"
+        />
+        <feBlend
+          mode="multiply"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          in="SourceGraphic"
+          in2="flood"
+          result="blend"
+        />
+      </filter>
+    </defs>
+    <svg viewBox="0 0 10 20">
+      <g id="copy-me">
+        <rect
+          x="1"
+          y="1"
+          width="5"
+          height="5"
+          stroke-width="0.25"
+          stroke="blue"
+        ></rect>
+        <circle cx="8" cy="3" r="1" stroke-width="0.25" stroke="red"></circle>
+      </g>
+      <use href="#copy-me" y="6" fill="pink" filter="url(#filter)"></use>
+      <use href="#copy-me" y="12" fill="pink" filter="blur(0.05px)"></use>
+    </svg>
+  </body>
+</html>
