@@ -8,10 +8,7 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <!--           <feComponentTransfer>
-            <feFuncA type="linear" slope="-1" intercept="1"/>
-          </feComponentTransfer> -->
-    <svg viewBox="0 0 10 20">
+    <svg viewBox="0 0 10 26">
       <defs>
         <filter
           id="distant-lights"
@@ -54,6 +51,67 @@
           >
             <fePointLight x="8" y="5" z="7" />
           </feDiffuseLighting>
+        </filter>
+        <filter
+          id="colors"
+          x="-0.05"
+          y="-0.05"
+          width="1.1"
+          height="1.1"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="objectBoundingBox"
+          color-interpolation-filters="linearRGB"
+        >
+          <feDiffuseLighting
+            surfaceScale="5"
+            diffuseConstant="0.75"
+            lighting-color="green"
+            in="SourceGraphic"
+            result="green"
+          >
+            <fePointLight x="0" y="0" z="7" />
+          </feDiffuseLighting>
+          <feDiffuseLighting
+            surfaceScale="5"
+            diffuseConstant="0.75"
+            lighting-color="red"
+            in="SourceGraphic"
+            result="red"
+          >
+            <fePointLight x="1" y="0" z="7" />
+          </feDiffuseLighting>
+          <feDiffuseLighting
+            surfaceScale="5"
+            diffuseConstant="0.75"
+            lighting-color="blue"
+            in="SourceGraphic"
+            result="blue"
+          >
+            <fePointLight x="0.5" y="1" z="7" />
+          </feDiffuseLighting>
+          <feComposite
+            in="red"
+            in2="green"
+            operator="arithmetic"
+            k1="0"
+            k2="1"
+            k3="1"
+            k4="0"
+          ></feComposite>
+          <feComposite
+            in2="blue"
+            mode="lighten"
+            operator="arithmetic"
+            k1="0"
+            k2="1"
+            k3="1"
+            k4="0"
+          ></feComposite>
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="3.5" />
+            <feFuncG type="linear" slope="7" />
+            <feFuncB type="linear" slope="2" />
+          </feComponentTransfer>
         </filter>
         <filter
           id="show-area"
@@ -100,6 +158,12 @@
             result="displacementMap"
           />
         </filter>
+        <radialGradient id="sphere">
+          <stop offset="0%" stop-color="#FF0040FF" />
+          <stop offset="10%" stop-color="#FF0040FF" />
+          <stop offset="98%" stop-color="#FF004080" />
+          <stop offset="100%" stop-color="#FF004020" />
+        </radialGradient>
       </defs>
       <g id="copy-me">
         <rect x="0.5" y="0.5" width="9" height="6" fill="transparent"></rect>
@@ -111,11 +175,16 @@
           stroke-width="0.25"
           stroke="blue"
         ></rect>
-        <circle cx="8" cy="3" r="1" stroke-width="0.25" stroke="red"></circle>
+        <circle cx="8" cy="3" r="1" fill="url(#sphere)"></circle>
         <text x="8" y="5">Philip</text>
       </g>
       <use href="#copy-me" y="6" filter="url(#lights)"></use>
       <use href="#copy-me" y="12" filter="url(#distant-lights)"></use>
+      <g id="all-text">
+        <text x="5" y="1">One, two, three,</text>
+        <text x="5" y="2.25">four, five, six,</text>
+        <text x="5" y="3.5">seven, eight & nine.</text>
+      </g>
     </svg>
   </body>
 </html>

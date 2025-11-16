@@ -54,4 +54,10 @@ text {
   text-anchor: middle;
   dominant-baseline: middle;
   filter: blur(0.05px);
+  opacity: 0.125;
+}
+
+#all-text {
+  transform: translateY(19px);
+  filter: url(#colors)
 }
