@@ -8,7 +8,7 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <svg viewBox="0 0 10 26">
+    <svg viewBox="0 0 10 30">
       <defs>
         <filter
           id="distant-lights"
@@ -158,17 +158,107 @@
             result="displacementMap"
           />
         </filter>
+        <filter
+          id="waves-1"
+          color-interpolation-filters="linearRGB"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="5 5"
+            numOctaves="2"
+            seed="2"
+            stitchTiles="noStitch"
+            result="turbulence"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="turbulence"
+            scale="0.2"
+            xChannelSelector="G"
+            yChannelSelector="A"
+            result="displacementMap"
+          />
+        </filter>
+        <filter
+          id="waves-2"
+          color-interpolation-filters="linearRGB"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="7 1.5"
+            numOctaves="2"
+            seed="2"
+            stitchTiles="noStitch"
+            result="turbulence"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="turbulence"
+            scale="0.25"
+            xChannelSelector="G"
+            yChannelSelector="A"
+            result="displacementMap"
+          />
+        </filter>
+        <filter
+          id="waves-3"
+          color-interpolation-filters="linearRGB"
+          filterUnits="objectBoundingBox"
+          primitiveUnits="userSpaceOnUse"
+        >
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="1.5 3.5"
+            numOctaves="2"
+            seed="2"
+            stitchTiles="noStitch"
+            result="turbulence"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="turbulence"
+            scale="0.25"
+            xChannelSelector="G"
+            yChannelSelector="A"
+            result="displacementMap"
+          />
+        </filter>
+
         <radialGradient id="sphere">
           <stop offset="0%" stop-color="#FF0040" stop-opacity="1" />
-          <stop offset="10%" stop-color="#FF0040" stop-opacity="0.9876883405951378" />
+          <stop
+            offset="10%"
+            stop-color="#FF0040"
+            stop-opacity="0.9876883405951378"
+          />
           <stop offset="20%" stop-color="#FF0040" stop-opacity="0.951" />
-                 <stop offset="30%" stop-color="#FF0040" stop-opacity="0.8910065241883679" />
+          <stop
+            offset="30%"
+            stop-color="#FF0040"
+            stop-opacity="0.8910065241883679"
+          />
           <stop offset="40%" stop-color="#FF0040" stop-opacity="0.81" />
-          <stop offset="50%" stop-color="#FF0040" stop-opacity="0.7071067811865476" />
+          <stop
+            offset="50%"
+            stop-color="#FF0040"
+            stop-opacity="0.7071067811865476"
+          />
           <stop offset="60%" stop-color="#FF0040" stop-opacity="0.59" />
-          <stop offset="70%" stop-color="#FF0040" stop-opacity="0.4539904997395468" />
+          <stop
+            offset="70%"
+            stop-color="#FF0040"
+            stop-opacity="0.4539904997395468"
+          />
           <stop offset="80%" stop-color="#FF0040" stop-opacity="0.31" />
-          <stop offset="90%" stop-color="#FF0040" stop-opacity="0.15643446504023092" />
+          <stop
+            offset="90%"
+            stop-color="#FF0040"
+            stop-opacity="0.15643446504023092"
+          />
           <stop offset="100%" stop-color="#FF0040" stop-opacity="0" />
         </radialGradient>
       </defs>
@@ -186,12 +276,16 @@
         <text x="8" y="5">Philip</text>
       </g>
       <use href="#copy-me" y="6" filter="url(#lights)"></use>
-      <use href="#copy-me" y="12" filter="url(#distant-lights)"></use>
+      <use href="#copy-me" y="12" filter="url(#waves)"></use>
       <g id="all-text">
         <text x="5" y="1">One, two, three,</text>
         <text x="5" y="2.25">four, five, six,</text>
         <text x="5" y="3.5">seven, eight & nine.</text>
       </g>
+      <g id="fun-text" class="line-text"></g>
+      <g id="fun-text-big" class="line-text"></g>
+      <g id="fun-text" class="line-text"></g>
+      <g id="fun-text-flat" class="line-text"></g>
     </svg>
   </body>
 </html>

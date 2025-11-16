@@ -59,5 +59,34 @@ text {
 
 #all-text {
   transform: translateY(19px);
-  filter: url(#colors)
+  filter: url(#colors);
+}
+
+.line-text {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+#fun-text {
+  transform: translateX(1px) translateY(23.5px);
+  fill: none;
+  stroke-width: 0.1px;
+  stroke: black;
+  filter: url(#waves-1);
+}
+
+#fun-text-big {
+  transform: translateX(1px) translateY(24px);
+  fill: none;
+  stroke-width: 0.25px;
+  stroke: black;
+  filter: url(#waves-2);
+}
+
+#fun-text-flat {
+  transform: translateX(1px) translateY(26.5px);
+  fill: none;
+  stroke-width: 0.25px;
+  stroke: black;
+  filter: url(#waves-3);
 }
