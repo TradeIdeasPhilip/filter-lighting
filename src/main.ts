@@ -33,6 +33,26 @@ layout
     group.append(translatedShape.makeElement());
   });
 
+group = getById("fun-text-flat", SVGGElement);
+layout = new ParagraphLayout(Font.futuraL(0.75 * 2));
+layout.addText("Waves!");
+layout
+  .align()
+  .getAllLetters(0, 1)
+  .forEach(({ translatedShape }) => {
+    group.append(translatedShape.makeElement());
+  });
+
+group = getById("fun-text-fill", SVGGElement);
+layout = new ParagraphLayout(Font.futuraL(0.75 * 3));
+layout.addText("PDS");
+layout
+  .align()
+  .getAllLetters(0, 1)
+  .forEach(({ translatedShape }) => {
+    group.append(translatedShape.makeElement());
+  });
+
 const toAnimate = querySelector(
   "#waves-2 feTurbulence",
   SVGFETurbulenceElement

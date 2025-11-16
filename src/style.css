@@ -90,3 +90,14 @@ text {
   stroke: black;
   filter: url(#waves-3);
 }
+
+#fun-text-fill {
+  transform: translateX(1px) translateY(29px);
+  fill: none;
+  stroke-width: 0.75px;
+  stroke: black;
+  filter: url(#waves-sketchy);
+}
+#fun-text-fill path {
+  filter: blur(0.08px);
+}
