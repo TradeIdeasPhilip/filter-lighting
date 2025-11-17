@@ -7,22 +7,56 @@ import {
   querySelectorAll,
 } from "phil-lib/client-misc";
 import "./style.css";
-import { FULL_CIRCLE } from "phil-lib/misc";
+import { assertClass, FULL_CIRCLE, RealSvgRect } from "phil-lib/misc";
 
 function rotateColoredLights() {
+  /**
+   * The filter elements that control each light.
+   */
   const lights = querySelectorAll(
     "#colors fePointLight",
     SVGFEPointLightElement
   );
-  const periods = [5000, Math.PI * 2000, -Math.E * 2000];
+  const periods = [10000, Math.PI * 4000, -Math.E * 4000];
   const center = 0.5;
   const radius = 0.5;
+  const textParent = getById("all-text-position", SVGGElement);
+  const textSize = getById("all-text-filter", SVGGElement);
+  /**
+   * Draw these to show where the lights are coming from.
+   */
+  const circles = lights.map((light) => {
+    const parent = assertClass(
+      light.parentElement,
+      SVGFEDiffuseLightingElement
+    );
+    const color = parent.getAttribute("lighting-color");
+    if (color === null || color === "") {
+      throw new Error("wtf");
+    }
+    const circle = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "circle"
+    );
+    textParent.append(circle);
+    circle.r.baseVal.value = 0.1;
+    circle.style.fill = color;
+    return circle;
+  });
   new AnimationLoop((time) => {
     lights.forEach((light, index) => {
       const angle =
         (time / periods[index] + index / lights.length) * FULL_CIRCLE;
-      light.x.baseVal = radius * Math.cos(angle) + center;
-      light.y.baseVal = radius * Math.sin(angle) + center;
+
+      const x = radius * Math.cos(angle) + center;
+      const y = radius * Math.sin(angle) + center;
+      light.x.baseVal = x;
+      light.y.baseVal = y;
+      const circle = circles[index];
+      const bBox: RealSvgRect = textSize.getBBox();
+      console.log(bBox);
+      circle.cx.baseVal.value = x * bBox.width + bBox.x;
+      circle.cy.baseVal.value = y * bBox.height + bBox.y;
     });
   });
 }
