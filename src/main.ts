@@ -54,7 +54,6 @@ function rotateColoredLights() {
       light.y.baseVal = y;
       const circle = circles[index];
       const bBox: RealSvgRect = textSize.getBBox();
-      console.log(bBox);
       circle.cx.baseVal.value = x * bBox.width + bBox.x;
       circle.cy.baseVal.value = y * bBox.height + bBox.y;
     });
